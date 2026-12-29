@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    校园拾光 · 二手闲置交易平台
+    文件：login.html  登录页
+    作者：雷洛（Lei Luo）  学号：24001010212
+    时间：2026-11-29
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 校园拾光</title>
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/leiluo.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><i class="ri-leaf-line"></i></span>
+        <span class="brand-text">校园拾光<small>CAMPUS REUSE</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">首页</a>
+        <a href="list.html">逛闲置</a>
+        <a href="publish.html">发布闲置</a>
+        <a href="about.html">关于我们</a>
+      </nav>
+      <div class="header-right">
+        <div class="user-area" id="luo-user-area"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <aside class="auth-side">
+      <h2 class="serif">回到拾光</h2>
+      <p>登录后可以收藏心仪的闲置、发布自己的旧物，也能在个人中心统一管理。</p>
+      <ul>
+        <li><i class="ri-heart-3-line"></i> 收藏夹云端同步，换设备也不丢</li>
+        <li><i class="ri-shield-keyhole-line"></i> 密码经加盐哈希存储，原密码不入库</li>
+        <li><i class="ri-time-line"></i> 登录状态保持 24 小时，刷新不掉线</li>
+      </ul>
+    </aside>
+    <div class="auth-panel">
+      <div class="form-card">
+        <h1 class="serif">登录账号</h1>
+        <p class="sub">还没有账号？<a href="register.html" style="color:var(--accent-dark)">立即注册</a></p>
+        <form id="luo-login-form" novalidate>
+          <div class="field">
+            <label for="luo-username">用户名</label>
+            <div class="input-wrap"><i class="ri-user-3-line"></i>
+              <input id="luo-username" name="username" type="text" placeholder="4–16 位，字母开头" autocomplete="username">
+            </div>
+            <p class="err" data-err="username"></p>
+          </div>
+          <div class="field">
+            <label for="luo-password">密码</label>
+            <div class="input-wrap"><i class="ri-lock-2-line"></i>
+              <input id="luo-password" name="password" type="password" placeholder="6–20 位字符" autocomplete="current-password">
+            </div>
+            <p class="err" data-err="password"></p>
+          </div>
+          <div class="field">
+            <label for="luo-captcha-input">图形验证码</label>
+            <div class="captcha-row">
+              <div class="input-wrap" style="flex:1"><i class="ri-shield-check-line"></i>
+                <input id="luo-captcha-input" name="captcha" type="text" placeholder="输入右侧 4 位字符" maxlength="4" autocomplete="off">
+              </div>
+              <canvas id="luo-captcha" class="captcha-canvas" width="216" height="92" title="点击换一张"></canvas>
+            </div>
+          </div>
+          <div class="form-foot">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+              <input type="checkbox" id="luo-remember" checked> 记住我
+            </label>
+            <a href="about.html#faq">忘记密码？</a>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="luo-login-submit">登录</button>
+          <p class="form-msg" id="luo-login-msg"></p>
+        </form>
+        <p style="margin-top:24px;font-size:12.5px;color:var(--muted)">
+          演示账号：普通用户 <b>luoluo / 123456</b> · 管理员 <b>admin / admin123</b>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
+

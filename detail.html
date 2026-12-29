@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    校园拾光 · 二手闲置交易平台
+    文件：detail.html  内容/详情页（三级页面，URL 传参 id）
+    作者：雷洛（Lei Luo）  学号：24001010212
+    时间：2026-11-29
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>闲置详情 · 校园拾光</title>
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/leiluo.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><i class="ri-leaf-line"></i></span>
+        <span class="brand-text">校园拾光<small>CAMPUS REUSE</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">首页</a>
+        <a href="list.html" class="is-active">逛闲置</a>
+        <a href="publish.html">发布闲置</a>
+        <a href="about.html">关于我们</a>
+      </nav>
+      <div class="header-right">
+        <form class="search-box" id="luo-search-form" role="search">
+          <i class="ri-search-line"></i>
+          <input type="search" name="kw" placeholder="搜键盘、教材、自行车…" aria-label="站内搜索">
+          <button type="submit" aria-label="搜索"><i class="ri-arrow-right-line"></i></button>
+        </form>
+        <div class="user-area" id="luo-user-area"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="crumbs" style="padding-top:26px">
+        <a href="index.html">首页</a> <i class="ri-arrow-right-s-line"></i>
+        <a href="list.html" id="luo-crumb-cat">逛闲置</a> <i class="ri-arrow-right-s-line"></i>
+        <span id="luo-crumb-title">详情</span>
+      </div>
+
+      <div class="detail-grid">
+        <!-- 画廊 -->
+        <div>
+          <div class="gallery-main">
+            <img id="luo-main-img" src="images/goods/g01-keyboard.jpg" alt="商品主图">
+          </div>
+          <div class="gallery-thumbs" id="luo-thumbs">
+            <button type="button" class="is-active" data-pos="50% 50%"><img src="images/goods/g01-keyboard.jpg" alt="整体图"></button>
+          </div>
+        </div>
+
+        <!-- 信息 -->
+        <div class="detail-info">
+          <h1 id="luo-title">加载中…</h1>
+          <div class="price-row">
+            <span class="now" id="luo-price"><small>¥</small>—</span>
+            <span class="origin" id="luo-origin"></span>
+            <span class="tag good" id="luo-status">在售</span>
+          </div>
+          <div class="tag-row" id="luo-tags"></div>
+
+          <dl class="detail-attrs">
+            <div><dt>成色</dt><dd id="luo-condition">—</dd></div>
+            <div><dt>所属分类</dt><dd id="luo-cat">—</dd></div>
+            <div><dt>所在校区</dt><dd id="luo-campus">—</dd></div>
+            <div><dt>浏览量</dt><dd id="luo-views">—</dd></div>
+            <div><dt>发布时间</dt><dd id="luo-time">—</dd></div>
+            <div><dt>收藏人数</dt><dd id="luo-favcount">—</dd></div>
+          </dl>
+
+          <div class="seller-card" id="luo-seller">
+            <span class="avatar">同</span>
+            <div><b>卖家</b><span>加载中</span></div>
+          </div>
+
+          <div class="detail-actions">
+            <button class="btn btn-primary" id="luo-fav-btn" type="button"><i class="ri-heart-3-line"></i> 收藏</button>
+            <button class="btn btn-pine" id="luo-contact" type="button"><i class="ri-chat-3-line"></i> 联系卖家</button>
+          </div>
+          <div class="notice">
+            <b>交易提醒：</b>平台不代收货款，请约在图书馆、门卫处等校园公共区域当面验货；不要提前转账，不要点击陌生人发来的链接。
+          </div>
+
+          <div class="ai-card">
+            <h3><i class="ri-sparkling-2-line"></i> AI 帮我看</h3>
+            <p>根据成色与同类均价，给出这件闲置的合理价格区间与验货要点。</p>
+            <button class="btn btn-sm btn-ghost" id="luo-ai-price" type="button"><i class="ri-robot-2-line"></i> 生成估价建议</button>
+            <div class="ai-output" id="luo-ai-output">点击上方按钮，AI 会结合成色与新品价给一段建议。</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="detail-section">
+        <h2 class="serif">卖家描述</h2>
+        <p class="detail-desc" id="luo-desc">加载中…</p>
+      </section>
+
+      <section class="detail-section">
+        <div class="section-head">
+          <h2 class="serif">同类闲置</h2>
+          <p>同分类的其他好物，可以一起对比</p>
+          <a class="more" href="list.html" id="luo-related-more">查看全部 <i class="ri-arrow-right-line"></i></a>
+        </div>
+        <div class="goods-grid" id="luo-related"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>校园拾光</h4>
+          <p>面向在校学生的二手闲置交易平台。让每一件闲置在校园里继续发光，也让同校同学少花一点冤枉钱。<br>课程项目 · 高级网页设计 I</p>
+        </div>
+        <div>
+          <h4>逛一逛</h4>
+          <a href="list.html">全部闲置</a>
+          <a href="search.html">搜索好物</a>
+          <a href="publish.html">发布闲置</a>
+        </div>
+        <div>
+          <h4>关于</h4>
+          <a href="about.html">平台介绍</a>
+          <a href="about.html#faq">常见问题</a>
+          <a href="profile.html">个人中心</a>
+        </div>
+        <div>
+          <h4>联系</h4>
+          <a href="mailto:leiluo@campus.com">leiluo@campus.com</a>
+          <a href="tel:13900002222">139-0000-2222</a>
+          <a href="admin/index.html">管理后台</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 校园拾光 · 雷洛 24001010212</span>
+        <span>大连东软信息学院 · 计算机与软件学院</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>
+

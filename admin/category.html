@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    校园拾光 · 后台管理
+    文件：admin/category.html  分类管理（增删改查 + 搜索 + 分页）
+    作者：雷洛（Lei Luo）  学号：24001010212
+    时间：2026-11-29
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分类管理 · 校园拾光后台</title>
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body data-admin-page="category">
+  <div class="adm-layout">
+    <aside class="adm-side">
+      <div class="adm-brand">
+        <span class="mark"><i class="ri-leaf-line"></i></span>
+        <div><b>校园拾光</b><small>ADMIN CONSOLE</small></div>
+      </div>
+      <nav class="adm-nav">
+        <a href="index.html"><i class="ri-dashboard-3-line"></i> 仪表盘</a>
+        <a href="goods.html"><i class="ri-shopping-bag-3-line"></i> 商品管理</a>
+        <a href="category.html" class="is-active"><i class="ri-apps-2-line"></i> 分类管理</a>
+        <a href="user.html"><i class="ri-team-line"></i> 用户管理</a>
+      </nav>
+      <div class="foot">高级网页设计 I · 三级项目<br>雷洛 24001010212</div>
+    </aside>
+
+    <div class="adm-main">
+      <header class="adm-top">
+        <div><h1>分类管理</h1><span class="sub">分类同时驱动前台导航与首页选项卡</span></div>
+        <div class="right">
+          <span id="luo-adm-user">—</span>
+          <a class="btn btn-ghost btn-xs" href="../index.html"><i class="ri-home-4-line"></i> 前台</a>
+          <button class="btn btn-ghost btn-xs" type="button" id="luo-adm-logout"><i class="ri-logout-box-r-line"></i> 退出</button>
+        </div>
+      </header>
+
+      <section class="adm-body">
+        <div class="toolbar">
+          <input class="inp w220" type="search" id="luo-kw" placeholder="搜索分类名称或 slug">
+          <button class="btn btn-pine btn-xs" type="button" id="luo-search-btn"><i class="ri-search-line"></i> 查询</button>
+          <div class="grow"></div>
+          <button class="btn btn-primary" type="button" id="luo-add-btn"><i class="ri-add-line"></i> 新增分类</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:60px">ID</th>
+                <th>分类名称</th>
+                <th style="width:120px">slug</th>
+                <th style="width:180px">图标类名</th>
+                <th style="width:80px">排序</th>
+                <th style="width:90px">商品数</th>
+                <th style="width:150px">创建时间</th>
+                <th style="width:130px">操作</th>
+              </tr>
+            </thead>
+            <tbody id="luo-tbody"><tr><td colspan="8" class="empty-row">加载中…</td></tr></tbody>
+          </table>
+          <div class="pager" id="luo-pager"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="luo-modal">
+    <div class="modal" style="width:min(520px,100%)">
+      <div class="modal-head">
+        <h3 id="luo-modal-title">新增分类</h3>
+        <button type="button" id="luo-modal-close"><i class="ri-close-line"></i></button>
+      </div>
+      <form id="luo-form">
+        <div class="modal-body">
+          <div class="field">
+            <label for="f-name">分类名称</label>
+            <input id="f-name" name="name" type="text" placeholder="例如：数码电子">
+          </div>
+          <div class="field">
+            <label for="f-slug">slug（英文）</label>
+            <input id="f-slug" name="slug" type="text" placeholder="例如：digital">
+          </div>
+          <div class="field">
+            <label for="f-icon">图标类名</label>
+            <input id="f-icon" name="icon" type="text" placeholder="ri-smartphone-line">
+          </div>
+          <div class="field">
+            <label for="f-sort">排序（越小越前）</label>
+            <input id="f-sort" name="sort" type="text" placeholder="1">
+          </div>
+          <p class="form-msg" id="luo-form-msg"></p>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" type="button" id="luo-modal-cancel">取消</button>
+          <button class="btn btn-primary" type="submit" id="luo-form-submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/admin.js"></script>
+</body>
+</html>
+

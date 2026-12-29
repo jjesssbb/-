@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    校园拾光 · 后台管理
+    文件：admin/index.html  仪表盘（图表由统计接口真实数据驱动）
+    作者：雷洛（Lei Luo）  学号：24001010212
+    时间：2026-11-29
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 · 校园拾光后台</title>
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body data-admin-page="dash">
+  <div class="adm-layout">
+    <aside class="adm-side">
+      <div class="adm-brand">
+        <span class="mark"><i class="ri-leaf-line"></i></span>
+        <div><b>校园拾光</b><small>ADMIN CONSOLE</small></div>
+      </div>
+      <nav class="adm-nav">
+        <a href="index.html" class="is-active"><i class="ri-dashboard-3-line"></i> 仪表盘</a>
+        <a href="goods.html"><i class="ri-shopping-bag-3-line"></i> 商品管理</a>
+        <a href="category.html"><i class="ri-apps-2-line"></i> 分类管理</a>
+        <a href="user.html"><i class="ri-team-line"></i> 用户管理</a>
+      </nav>
+      <div class="foot">高级网页设计 I · 三级项目<br>雷洛 24001010212</div>
+    </aside>
+
+    <div class="adm-main">
+      <header class="adm-top">
+        <div><h1>仪表盘</h1><span class="sub">数据来自 /api/admin/stat/overview，非静态写死</span></div>
+        <div class="right">
+          <span id="luo-adm-user">—</span>
+          <a class="btn btn-ghost btn-xs" href="../index.html"><i class="ri-home-4-line"></i> 前台</a>
+          <button class="btn btn-ghost btn-xs" type="button" id="luo-adm-logout"><i class="ri-logout-box-r-line"></i> 退出</button>
+        </div>
+      </header>
+
+      <section class="adm-body">
+        <div class="stat-grid">
+          <div class="stat-card accent">
+            <small><i class="ri-shopping-bag-3-line"></i> 商品总数</small>
+            <b id="luo-s-goods">—</b>
+            <em>在售 + 已成交</em>
+          </div>
+          <div class="stat-card">
+            <small><i class="ri-team-line"></i> 注册用户</small>
+            <b id="luo-s-users">—</b>
+            <em>含管理员账号</em>
+          </div>
+          <div class="stat-card">
+            <small><i class="ri-apps-2-line"></i> 商品分类</small>
+            <b id="luo-s-cats">—</b>
+            <em>前台导航同源</em>
+          </div>
+          <div class="stat-card">
+            <small><i class="ri-heart-3-line"></i> 收藏记录</small>
+            <b id="luo-s-favs">—</b>
+            <em>登录用户收藏</em>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="panel">
+            <h3>各分类商品数量</h3>
+            <p>来自 luo_goods 与 luo_category 的聚合统计</p>
+            <div class="chart" id="luo-chart-cat"></div>
+          </div>
+          <div class="panel">
+            <h3>商品状态分布</h3>
+            <p>在售 / 已预订 / 已成交</p>
+            <div class="chart" id="luo-chart-status"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>近 7 天新增闲置</h3>
+          <p>按发布日期聚合，用于观察发布趋势</p>
+          <div class="chart sm" id="luo-chart-trend"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../js/echarts.min.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
+

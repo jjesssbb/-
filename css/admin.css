@@ -1,0 +1,135 @@
+/**
+ * 校园拾光 · 二手闲置交易平台
+ * 文件：css/admin.css  后台管理样式（与前台 leiluo.css 分离，前后台互不干扰）
+ * 作者：雷洛（Lei Luo）  学号：24001010212
+ * 时间：2026-11-29
+ */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+  background: #f4f1ea;
+  color: #1c1a17;
+  font-size: 14px;
+}
+a { color: inherit; text-decoration: none; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.adm-layout { display: grid; grid-template-columns: 226px 1fr; min-height: 100vh; }
+
+/* 侧边栏 */
+.adm-side { background: #20241f; color: #e9e4da; padding: 22px 16px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
+.adm-brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 22px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.adm-brand .mark { width: 30px; height: 30px; border-radius: 9px; background: #d9613a; display: grid; place-items: center; color: #fff; }
+.adm-brand b { font-size: 15px; }
+.adm-brand small { display: block; font-size: 10px; letter-spacing: 2px; color: #9a948a; }
+.adm-nav { margin-top: 18px; display: grid; gap: 4px; }
+.adm-nav a { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; font-size: 13.5px; color: #c9c3b8; transition: all 0.2s ease; }
+.adm-nav a:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.adm-nav a.is-active { background: #d9613a; color: #fff; }
+.adm-side .foot { margin-top: auto; font-size: 11.5px; color: #7d776d; line-height: 1.8; padding: 0 8px; }
+
+/* 主区域 */
+.adm-main { display: flex; flex-direction: column; min-width: 0; }
+.adm-top { display: flex; align-items: center; gap: 14px; padding: 16px 26px; background: #fff; border-bottom: 1px solid #e7dfd2; position: sticky; top: 0; z-index: 10; }
+.adm-top h1 { margin: 0; font-size: 19px; }
+.adm-top .sub { font-size: 12px; color: #837d73; }
+.adm-top .right { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #837d73; }
+.adm-body { padding: 24px 26px 60px; }
+
+/* 统计卡片 */
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+.stat-card { background: #fff; border: 1px solid #e7dfd2; border-radius: 14px; padding: 18px 20px; }
+.stat-card small { font-size: 12px; color: #837d73; display: flex; align-items: center; gap: 6px; }
+.stat-card b { display: block; font-size: 28px; font-family: Georgia, serif; margin-top: 8px; }
+.stat-card em { font-style: normal; font-size: 11.5px; color: #8b8578; }
+.stat-card.accent { background: linear-gradient(140deg, #2c4b41, #3a5a4f); color: #fff; border-color: transparent; }
+.stat-card.accent small, .stat-card.accent em { color: rgba(255, 255, 255, 0.72); }
+
+.chart-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 16px; margin-bottom: 16px; }
+.panel { background: #fff; border: 1px solid #e7dfd2; border-radius: 14px; padding: 18px 20px; }
+.panel h3 { margin: 0 0 6px; font-size: 15px; }
+.panel p { margin: 0 0 8px; font-size: 12px; color: #837d73; }
+.chart { width: 100%; height: 300px; }
+.chart.sm { height: 240px; }
+
+/* 工具条 */
+.toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.toolbar .grow { flex: 1; }
+.inp, .sel {
+  height: 38px; padding: 0 12px; border: 1px solid #e7dfd2; border-radius: 9px;
+  background: #fff; font-size: 13px; outline: none; transition: border-color 0.2s ease;
+}
+.inp:focus, .sel:focus { border-color: #d9613a; }
+.inp.w220 { width: 240px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px;
+  border: 1px solid transparent; border-radius: 9px; background: #1c1a17; color: #fff;
+  font-size: 13px; cursor: pointer; transition: all 0.2s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(28, 26, 23, 0.14); }
+.btn-primary { background: #d9613a; }
+.btn-pine { background: #2c4b41; }
+.btn-ghost { background: #fff; border-color: #e7dfd2; color: #3a3733; }
+.btn-danger { background: #b23b2e; }
+.btn-xs { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+/* 表格 */
+.table-wrap { background: #fff; border: 1px solid #e7dfd2; border-radius: 14px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th { text-align: left; padding: 12px 14px; background: #faf7f2; color: #5f5a51; font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+tbody td { padding: 11px 14px; border-top: 1px solid #f0eae0; vertical-align: middle; }
+tbody tr:hover { background: #fcfaf6; }
+td .thumb { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; display: block; }
+td .title { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.price { font-family: Georgia, serif; color: #b5502c; font-weight: 700; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; background: #f2ebdf; color: #3a3733; }
+.pill.on_sale { background: rgba(44, 75, 65, 0.12); color: #2c4b41; }
+.pill.reserved { background: rgba(201, 154, 75, 0.18); color: #8a6520; }
+.pill.sold { background: rgba(28, 26, 23, 0.14); color: #1c1a17; }
+.pill.admin { background: rgba(217, 97, 58, 0.16); color: #b5502c; }
+.pill.off { background: #f0e6e4; color: #a4462f; }
+.ops { display: flex; gap: 6px; }
+.empty-row { padding: 40px; text-align: center; color: #837d73; }
+
+.pager { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-top: 1px solid #f0eae0; font-size: 12.5px; color: #837d73; }
+.pager button { min-width: 32px; height: 30px; border-radius: 8px; border: 1px solid #e7dfd2; background: #fff; cursor: pointer; font-size: 12.5px; }
+.pager button.is-active { background: #1c1a17; color: #fff; border-color: #1c1a17; }
+.pager button[disabled] { opacity: 0.45; cursor: not-allowed; }
+.pager .grow { flex: 1; }
+
+/* 弹窗 */
+.modal-mask { position: fixed; inset: 0; background: rgba(20, 18, 15, 0.42); z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-mask.is-open { display: flex; }
+.modal { width: min(640px, 100%); max-height: 90vh; overflow: auto; background: #fff; border-radius: 16px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25); animation: adm-pop 0.28s ease; }
+.modal-head { display: flex; align-items: center; padding: 16px 20px; border-bottom: 1px solid #f0eae0; }
+.modal-head h3 { margin: 0; font-size: 16px; }
+.modal-head button { margin-left: auto; border: 0; background: none; font-size: 18px; cursor: pointer; color: #837d73; }
+.modal-body { padding: 18px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.modal-body .full { grid-column: 1 / -1; }
+.field label { display: block; font-size: 12.5px; color: #5f5a51; margin-bottom: 6px; }
+.field input, .field select, .field textarea { width: 100%; padding: 9px 12px; border: 1px solid #e7dfd2; border-radius: 9px; font-size: 13px; outline: none; background: #fff; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: #d9613a; }
+.modal-foot { padding: 14px 20px; border-top: 1px solid #f0eae0; display: flex; justify-content: flex-end; gap: 10px; }
+.form-msg { grid-column: 1 / -1; margin: 0; font-size: 12.5px; color: #b23b2e; min-height: 18px; }
+
+.login-box { width: min(420px, 92vw); margin: 12vh auto 0; background: #fff; border-radius: 18px; box-shadow: 0 26px 60px rgba(20, 18, 15, 0.16); padding: 34px 32px; }
+.login-box h1 { margin: 0 0 6px; font-size: 24px; }
+.login-box p.sub { margin: 0 0 22px; font-size: 12.5px; color: #837d73; }
+.login-box .field { margin-bottom: 14px; }
+.login-box .btn { width: 100%; justify-content: center; height: 42px; }
+.login-bg { background: radial-gradient(circle at 20% 20%, #f7eee1, #efe7da 60%, #e7ded0); min-height: 100vh; padding-bottom: 60px; }
+
+@keyframes adm-pop { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1080px) {
+  .adm-layout { grid-template-columns: 1fr; }
+  .adm-side { position: static; height: auto; flex-direction: row; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .adm-nav { margin: 0; display: flex; flex-wrap: wrap; }
+  .adm-side .foot { display: none; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .chart-grid { grid-template-columns: 1fr; }
+}
+

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    校园拾光 · 二手闲置交易平台
+    文件：profile.html  个人中心（我的）
+    作者：雷洛（Lei Luo）  学号：24001010212
+    时间：2026-11-29
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 · 校园拾光</title>
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/leiluo.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><i class="ri-leaf-line"></i></span>
+        <span class="brand-text">校园拾光<small>CAMPUS REUSE</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">首页</a>
+        <a href="list.html">逛闲置</a>
+        <a href="publish.html">发布闲置</a>
+        <a href="about.html">关于我们</a>
+      </nav>
+      <div class="header-right">
+        <form class="search-box" id="luo-search-form" role="search">
+          <i class="ri-search-line"></i>
+          <input type="search" name="kw" placeholder="搜键盘、教材、自行车…" aria-label="站内搜索">
+          <button type="submit" aria-label="搜索"><i class="ri-arrow-right-line"></i></button>
+        </form>
+        <div class="user-area" id="luo-user-area"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="profile-head" id="luo-profile-head">
+      <span class="avatar" id="luo-avatar">拾</span>
+      <div>
+        <h1 id="luo-nickname">加载中…</h1>
+        <p id="luo-userline">—</p>
+      </div>
+      <div class="profile-stats">
+        <div><b id="luo-num-fav">0</b><span>收藏</span></div>
+        <div><b id="luo-num-pub">0</b><span>发布</span></div>
+        <div><b id="luo-num-reg">—</b><span>加入</span></div>
+      </div>
+    </section>
+
+    <div class="tabs" id="luo-tabs">
+      <button class="tab-btn is-active" type="button" data-tab="fav"><i class="ri-heart-3-line"></i> 我的收藏</button>
+      <button class="tab-btn" type="button" data-tab="pub"><i class="ri-inbox-archive-line"></i> 我发布的</button>
+      <button class="tab-btn" type="button" data-tab="setting"><i class="ri-settings-3-line"></i> 账号设置</button>
+    </div>
+
+    <section class="tab-panel is-active" data-panel="fav">
+      <div id="luo-fav-list"></div>
+    </section>
+
+    <section class="tab-panel" data-panel="pub">
+      <div style="margin-bottom:18px"><a class="btn btn-primary btn-sm" href="publish.html"><i class="ri-add-line"></i> 发布新闲置</a></div>
+      <div id="luo-pub-list"></div>
+    </section>
+
+    <section class="tab-panel" data-panel="setting">
+      <div class="form-card" style="max-width:520px">
+        <h2 class="serif" style="font-size:22px;margin:0 0 6px">账号资料</h2>
+        <p class="sub">修改后立即生效，仅影响展示信息。</p>
+        <form id="luo-setting-form" novalidate>
+          <div class="field">
+            <label for="luo-set-nickname">昵称</label>
+            <div class="input-wrap"><i class="ri-emotion-line"></i><input id="luo-set-nickname" name="nickname" type="text"></div>
+            <p class="err" data-err="nickname"></p>
+          </div>
+          <div class="field">
+            <label for="luo-set-email">邮箱</label>
+            <div class="input-wrap"><i class="ri-mail-line"></i><input id="luo-set-email" name="email" type="text"></div>
+            <p class="err" data-err="email"></p>
+          </div>
+          <div class="field">
+            <label for="luo-set-phone">手机号</label>
+            <div class="input-wrap"><i class="ri-smartphone-line"></i><input id="luo-set-phone" name="phone" type="text"></div>
+            <p class="err" data-err="phone"></p>
+          </div>
+          <button class="btn btn-primary" type="submit" id="luo-set-submit">保存修改</button>
+          <p class="form-msg" id="luo-set-msg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>校园拾光</h4>
+          <p>面向在校学生的二手闲置交易平台。让每一件闲置在校园里继续发光，也让同校同学少花一点冤枉钱。<br>课程项目 · 高级网页设计 I</p>
+        </div>
+        <div>
+          <h4>逛一逛</h4>
+          <a href="list.html">全部闲置</a>
+          <a href="search.html">搜索好物</a>
+          <a href="publish.html">发布闲置</a>
+        </div>
+        <div>
+          <h4>关于</h4>
+          <a href="about.html">平台介绍</a>
+          <a href="about.html#faq">常见问题</a>
+          <a href="profile.html">个人中心</a>
+        </div>
+        <div>
+          <h4>联系</h4>
+          <a href="mailto:leiluo@campus.com">leiluo@campus.com</a>
+          <a href="tel:13900002222">139-0000-2222</a>
+          <a href="admin/index.html">管理后台</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 校园拾光 · 雷洛 24001010212</span>
+        <span>大连东软信息学院 · 计算机与软件学院</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
+

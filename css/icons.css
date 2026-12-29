@@ -1,0 +1,64 @@
+/*
+ * 校园拾光 · 本地图标字体（Remix Icon 4.5.0 子集，Apache-2.0）
+ * 文件：css/icons.css  只保留项目实际使用的图标字形，字体文件全部本地
+ * 作者：雷洛（Lei Luo）  学号：24001010212  时间：2026-11-29
+ */
+@font-face {
+  font-family: 'remixicon';
+  src: url('../fonts/remixicon.woff2') format('woff2');
+  font-weight: normal; font-style: normal; font-display: swap;
+}
+[class^="ri-"], [class*=" ri-"] { font-family: "remixicon" !important; font-style: normal; font-weight: normal; line-height: 1; -webkit-font-smoothing: antialiased; }
+.ri-add-line:before { content: "\ea13"; }
+.ri-apps-2-line:before { content: "\ea42"; }
+.ri-arrow-left-s-line:before { content: "\ea64"; }
+.ri-arrow-right-line:before { content: "\ea6c"; }
+.ri-arrow-right-s-line:before { content: "\ea6e"; }
+.ri-arrow-up-line:before { content: "\ea76"; }
+.ri-basketball-line:before { content: "\eaa8"; }
+.ri-book-open-line:before { content: "\eadb"; }
+.ri-chat-3-line:before { content: "\eb51"; }
+.ri-chat-smile-2-line:before { content: "\eb6f"; }
+.ri-close-line:before { content: "\eb99"; }
+.ri-compass-3-line:before { content: "\ebbe"; }
+.ri-dashboard-3-line:before { content: "\ec12"; }
+.ri-delete-bin-6-line:before { content: "\ec26"; }
+.ri-emotion-line:before { content: "\ec90"; }
+.ri-eye-line:before { content: "\ecb5"; }
+.ri-heart-3-fill:before { content: "\ee0a"; }
+.ri-heart-3-line:before { content: "\ee0b"; }
+.ri-history-line:before { content: "\ee17"; }
+.ri-home-4-line:before { content: "\ee1d"; }
+.ri-inbox-archive-line:before { content: "\ee4d"; }
+.ri-inbox-line:before { content: "\ee4f"; }
+.ri-leaf-line:before { content: "\eea3"; }
+.ri-loader-4-line:before { content: "\eec6"; }
+.ri-lock-2-line:before { content: "\eecc"; }
+.ri-login-box-line:before { content: "\eed4"; }
+.ri-logout-box-r-line:before { content: "\eeda"; }
+.ri-mail-line:before { content: "\eef6"; }
+.ri-map-pin-2-line:before { content: "\ef0a"; }
+.ri-map-pin-line:before { content: "\ef14"; }
+.ri-money-cny-circle-line:before { content: "\ef61"; }
+.ri-music-2-line:before { content: "\ef83"; }
+.ri-price-tag-3-line:before { content: "\f023"; }
+.ri-recycle-line:before { content: "\f05e"; }
+.ri-robot-2-line:before { content: "\f3d9"; }
+.ri-search-eye-line:before { content: "\f0cf"; }
+.ri-search-line:before { content: "\f0d1"; }
+.ri-send-plane-line:before { content: "\f0da"; }
+.ri-settings-3-line:before { content: "\f0e6"; }
+.ri-shield-check-line:before { content: "\f100"; }
+.ri-shield-cross-line:before { content: "\f102"; }
+.ri-shield-keyhole-line:before { content: "\f107"; }
+.ri-shopping-bag-3-line:before { content: "\f116"; }
+.ri-smartphone-line:before { content: "\f15a"; }
+.ri-sparkling-2-line:before { content: "\f36b"; }
+.ri-sparkling-line:before { content: "\f36d"; }
+.ri-t-shirt-line:before { content: "\f1d9"; }
+.ri-team-line:before { content: "\f1ee"; }
+.ri-text:before { content: "\f201"; }
+.ri-time-line:before { content: "\f20f"; }
+.ri-user-3-line:before { content: "\f256"; }
+.ri-user-add-line:before { content: "\f25e"; }
+

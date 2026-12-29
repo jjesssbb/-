@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    校园拾光 · 后台管理
+    文件：admin/login.html  后台登录（校验管理员角色）
+    作者：雷洛（Lei Luo）  学号：24001010212
+    时间：2026-11-29
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台登录 · 校园拾光</title>
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="login-bg" data-admin-page="login">
+  <div class="login-box">
+    <h1>校园拾光 · 后台</h1>
+    <p class="sub">仅管理员可进入。未登录访问管理接口将返回 401。</p>
+    <form id="luo-login-form" novalidate>
+      <div class="field">
+        <label for="luo-username">管理员用户名</label>
+        <input id="luo-username" name="username" type="text" autocomplete="username" placeholder="admin">
+      </div>
+      <div class="field">
+        <label for="luo-password">密码</label>
+        <input id="luo-password" name="password" type="password" autocomplete="current-password" placeholder="admin123">
+      </div>
+      <button class="btn btn-primary" type="submit" id="luo-login-submit"><i class="ri-login-box-line"></i> 登录后台</button>
+      <p class="form-msg" id="luo-login-msg"></p>
+    </form>
+    <p class="sub" style="margin-top:18px"><a href="../index.html">← 返回前台首页</a></p>
+  </div>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
+

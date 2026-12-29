@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>校园拾光 · 低保真原型稿</title>
+<!-- 文件名：24001010212-leiluo-prototype.html　作用：三级项目低保真线框图（页面结构定稿）　作者：雷洛 24001010212　时间：2026-11-29 -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #f3f2ef; color: #2b2b2b; padding: 40px 48px 64px;
+  }
+  .head { max-width: 1180px; margin: 0 auto 28px; border-bottom: 2px solid #2b2b2b; padding-bottom: 14px; }
+  .head h1 { font-size: 24px; letter-spacing: 1px; }
+  .head p { font-size: 12px; color: #777; margin-top: 8px; line-height: 1.9; }
+  .legend { font-size: 11px; color: #777; margin-top: 6px; }
+
+  .grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+  .frame { background: #fff; border: 1px solid #d8d5cf; padding: 14px 16px 18px; align-self: start; }
+  .frame > h2 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .frame > .note { font-size: 10.5px; color: #8a8578; margin-bottom: 10px; line-height: 1.6; }
+  .wide { grid-column: span 2; }
+
+  /* 线框通用元素 */
+  .bar { height: 26px; border: 1px dashed #b9b4a9; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 8px; font-size: 10px; color: #8a8578; background: #faf9f6; }
+  .box { border: 1px dashed #c2bdb2; background: #f6f5f1; font-size: 10px; color: #7d786c;
+    display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px; line-height: 1.5; }
+  .solid { border: 1px solid #ddd9d0; background: #efede7; }
+  .row { display: flex; gap: 6px; margin-top: 6px; }
+  .col { flex: 1; }
+  .gap { height: 6px; }
+  .h24 { height: 24px; } .h30 { height: 30px; } .h40 { height: 40px; }
+  .h56 { height: 56px; } .h70 { height: 70px; } .h90 { height: 90px; } .h110 { height: 110px; }
+  .btn { width: 52px; height: 18px; background: #d8d5cf; border: 1px solid #c2bdb2; font-size: 9px;
+    display: flex; align-items: center; justify-content: center; color: #555; }
+  .tag { display: inline-block; border: 1px dashed #bdb8ac; padding: 2px 8px; font-size: 9.5px; color: #7d786c; }
+  .cap { font-size: 9.5px; color: #9a9487; margin-top: 4px; }
+  .split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6px; margin-top: 6px; }
+  .split3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+  .split4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+  .side { display: grid; grid-template-columns: 104px 1fr; gap: 6px; margin-top: 6px; }
+  .side-nav { display: flex; flex-direction: column; gap: 4px; }
+  .side-nav span { height: 20px; border: 1px dashed #bdb8ac; font-size: 9.5px; color: #7d786c;
+    display: flex; align-items: center; padding-left: 6px; background: #f6f5f1; }
+  .chart { height: 88px; border: 1px dashed #c2bdb2; position: relative; background:
+    repeating-linear-gradient(0deg, #f6f5f1, #f6f5f1 10px, #eeebe4 10px, #eeebe4 11px); }
+  .chart::after { content: "图表占位"; position: absolute; right: 6px; bottom: 4px; font-size: 9px; color: #a09a8d; }
+  .dots { display: flex; gap: 5px; justify-content: center; margin-top: 6px; }
+  .dots i { width: 7px; height: 7px; border: 1px solid #bdb8ac; display: block; }
+  @media print { body { background: #fff; padding: 10mm; } .frame { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>校园拾光 · 校园二手闲置交易平台 —— 低保真原型稿</h1>
+  <p>作者：雷洛（Lei Luo）　学号：24001010212　端：PC 端（1440×960 视口）　时间：2026-11-29</p>
+  <p class="legend">图例：虚线框＝内容区占位／实心浅块＝图片或固定元素／灰条＝文本行／小方块＝页面内的按钮或标签。本稿只定结构、层级与交互位置，不含颜色与字体细节；配色方案另见视觉规范（暖米底 #fbf8f3 + 陶土橙 #d9613a + 松绿 #2c4b41）。</p>
+</div>
+
+<div class="grid">
+
+  <!-- 01 首页 -->
+  <div class="frame">
+    <h2>01　首页 index.html</h2>
+    <div class="note">信息优先级：搜索 → 分类 → 推荐商品 → 平台机制说明。首屏左侧标题 + 右侧 Canvas 粒子视觉，下方紧接搜索框，让"能不能搜到东西"一眼可见。</div>
+    <div class="bar"><span>LOGO · 校园拾光</span><span>首页／逛一逛／发布／我的　[搜索图标] [登录]</span></div>
+    <div class="row" style="margin-top:6px;">
+      <div class="col"><div class="box h110">主标题「把闲置，交给下一个需要的人」<br>副标题 + 两个按钮（立即逛逛／我要发布）</div></div>
+      <div class="col"><div class="box h110 solid">Canvas 粒子动画区（鼠标连线）</div></div>
+    </div>
+    <div class="row"><div class="box h30 col" style="flex:2.2">搜索框：输入关键词 + 热门词 chip（键盘 / 自行车 / 台灯）</div><div class="btn" style="width:64px;height:30px">搜索</div></div>
+    <div class="row"><span class="tag">全部</span><span class="tag">数码电子</span><span class="tag">图书教材</span><span class="tag">代步出行</span><span class="tag">运动健身</span><span class="tag">生活家居</span><span class="tag">服饰箱包</span><span class="cap">← 分类选项卡，接口 /api/category/list</span></div>
+    <div class="row"><div class="box h70 col solid">轮播图 1（校园好物）</div><div class="box h70 col solid">轮播图 2</div><div class="box h70 col solid">轮播图 3</div></div>
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="cap">轮播：自动 4.2s／左右箭头／指示点呼吸动画／悬停暂停</div>
+    <div class="split4">
+      <div class="box h90">商品卡 1<br>图／标题／价格／成色</div>
+      <div class="box h90">商品卡 2</div>
+      <div class="box h90">商品卡 3</div>
+      <div class="box h90">商品卡 4</div>
+    </div>
+    <div class="split3">
+      <div class="box h56">说明卡：一物一图真实拍摄</div>
+      <div class="box h56">说明卡：校园当面交易</div>
+      <div class="box h56">说明卡：AI 帮你看价</div>
+    </div>
+    <div class="bar" style="margin-top:8px;"><span>页脚：关于我们／交易公约／联系方式　© 24001010212 雷洛</span></div>
+  </div>
+
+  <!-- 02 列表 -->
+  <div class="frame">
+    <h2>02　商品列表 list.html</h2>
+    <div class="note">URL 参数 `cid`、`sort`、`page` 与页面状态三向同步，刷新与分享不丢筛选。左侧不放侧栏，改成顶部筛选条，保证 4 列卡片宽度。</div>
+    <div class="bar"><span>LOGO · 校园拾光</span><span>首页／逛一逛／发布／我的　[登录]</span></div>
+    <div class="row" style="margin-top:6px;"><div class="box h40 col">面包屑：首页 / 逛一逛 / 分类名　＋ 标题「数码电子 · 共 3 件」</div></div>
+    <div class="row"><div class="box h24 col">筛选条：分类下拉 ｜ 排序（最新／最热／价格升／价格降）｜ 每页 8 条</div></div>
+    <div class="split4" style="margin-top:6px;">
+      <div class="box h110">商品卡<br>封面 1:1／标题两行／价格橙字／成色标签／收藏心形</div>
+      <div class="box h110">商品卡</div>
+      <div class="box h110">商品卡</div>
+      <div class="box h110">商品卡</div>
+    </div>
+    <div class="split4">
+      <div class="box h110">商品卡</div><div class="box h110">商品卡</div><div class="box h110">商品卡</div><div class="box h110">商品卡</div>
+    </div>
+    <div class="row" style="justify-content:center;align-items:center;gap:6px;">
+      <div class="btn">上一页</div><div class="tag">1</div><div class="tag">2</div><div class="tag">3</div><div class="btn">下一页</div>
+    </div>
+    <div class="cap">分页：显示总数与当前页，页码超 5 个折叠为「…」；无结果时展示空状态 + 去发布按钮</div>
+    <div class="bar" style="margin-top:8px;"><span>页脚</span></div>
+  </div>
+
+  <!-- 03 详情 -->
+  <div class="frame">
+    <h2>03　商品详情 detail.html</h2>
+    <div class="note">`detail.html?id=` 传参，左图右信息两栏；右侧信息自上而下：价格 → 标题 → 成色/校区 → 卖家 → 操作按钮，视线不用来回跳。</div>
+    <div class="bar"><span>LOGO · 校园拾光</span><span>首页／逛一逛／发布／我的　[登录]</span></div>
+    <div class="row" style="margin-top:6px;"><div class="box h24 col">面包屑：首页 / 分类 / 商品标题</div></div>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:6px;">
+      <div>
+        <div class="box h110 solid">主图 900×900（object-fit: contain）</div>
+        <div class="row"><div class="box h40 col solid">细节图 1（object-position 左）</div><div class="box h40 col solid">细节图 2（中）</div><div class="box h40 col solid">细节图 3（右）</div></div>
+      </div>
+      <div>
+        <div class="box h24">价格 ¥320　原价 ¥499（划线）　省 36%</div>
+        <div class="box h30">标题：98键机械键盘 奶白灰配色</div>
+        <div class="row"><span class="tag">九成新</span><span class="tag">软件园校区</span><span class="tag">浏览 269</span></div>
+        <div class="box h40">卖家卡：头像／昵称／在售 5 件／发布时间</div>
+        <div class="row"><div class="btn" style="flex:1;height:28px;width:auto">收藏 ♡</div><div class="btn" style="flex:1.6;height:28px;width:auto">联系卖家 / 我想要</div></div>
+        <div class="box h30">AI 估价入口：一句话问「这个价格值不值」</div>
+      </div>
+    </div>
+    <div class="split" style="margin-top:6px;">
+      <div class="box h70">商品描述 + 属性表（成色／交易方式／可否小刀）</div>
+      <div class="box h70">交易提示：当面验货、平台不留押金</div>
+    </div>
+    <div class="box h24" style="margin-top:6px;">同分类推荐（4 张小卡横向滚动）</div>
+    <div class="bar" style="margin-top:8px;"><span>页脚</span></div>
+  </div>
+
+  <!-- 04 搜索 -->
+  <div class="frame">
+    <h2>04　搜索结果 search.html</h2>
+    <div class="note">与列表页共用商品卡组件，差别在：顶部保留大搜索框、结果标题做关键词高亮、下方给搜索历史 chip 便于二次检索。</div>
+    <div class="bar"><span>LOGO · 校园拾光</span><span>首页／逛一逛／发布／我的　[登录]</span></div>
+    <div class="row" style="margin-top:6px;"><div class="box h30 col">搜索框（回填 kw）</div><div class="btn" style="height:30px;width:64px">搜索</div></div>
+    <div class="box h24">结果标题：「键盘」共 1 件　关键词黄色底高亮</div>
+    <div class="row"><span class="cap">搜索历史：</span><span class="tag">显示器</span><span class="tag">自行车</span><span class="tag">教材</span><span class="tag">清空</span></div>
+    <div class="split4" style="margin-top:6px;">
+      <div class="box h100">商品卡（标题含关键词高亮）</div><div class="box h100">商品卡</div><div class="box h100">空态占位</div><div class="box h100">空态占位</div>
+    </div>
+    <div class="cap">无结果 → 空状态插画 + 「换个词试试」+ 热门搜索；搜索历史存 localStorage：luo_search_history</div>
+    <div class="bar" style="margin-top:8px;"><span>页脚</span></div>
+  </div>
+
+  <!-- 05 登录 -->
+  <div class="frame">
+    <h2>05　登录 login.html</h2>
+    <div class="note">单卡片居中，左表单右插画（1440 宽下不至于太空）。验证码为 Canvas 绘制，点击可刷新；登录成功按 `from` 参数回跳原页面。</div>
+    <div class="bar"><span>LOGO · 校园拾光</span><span>[返回首页]</span></div>
+    <div class="row" style="margin-top:8px;justify-content:center;">
+      <div class="box" style="width:56%;height:210px;flex-direction:column;gap:5px;align-items:stretch;padding:10px;">
+        <div style="font-size:11px;color:#555;text-align:center;">欢迎回来</div>
+        <div class="box h24">用户名</div>
+        <div class="box h24">密码（可切换明文）</div>
+        <div class="row" style="margin:0;"><div class="box h24 col">图形验证码输入</div><div class="box h24" style="width:76px">Canvas 108×46 · 点击刷新</div></div>
+        <div class="btn" style="width:100%;height:28px;margin-top:2px;">登 录</div>
+        <div class="cap" style="text-align:center;">还没有账号？去注册　｜　演示账号 admin/admin123</div>
+      </div>
+      <div class="box h210" style="width:36%;">品牌插画／平台一句话<br>（与首页同色系）</div>
+    </div>
+    <div class="cap">校验：失焦即时校验，错误显示在字段下方；验证码错误刷新验证码并清空输入</div>
+  </div>
+
+  <!-- 06 注册 -->
+  <div class="frame">
+    <h2>06　注册 register.html</h2>
+    <div class="note">字段顺序按"越难填的越靠后"排：用户名 → 昵称 → 密码 → 确认密码 → 邮箱/手机（选填），降低首屏放弃率。</div>
+    <div class="bar"><span>LOGO · 校园拾光</span><span>[返回首页]</span></div>
+    <div class="row" style="margin-top:8px;justify-content:center;">
+      <div class="box" style="width:56%;height:230px;flex-direction:column;gap:5px;align-items:stretch;padding:10px;">
+        <div style="font-size:11px;color:#555;text-align:center;">创建账号，开始交换闲置</div>
+        <div class="box h22">用户名（4–16 位，字母开头）</div>
+        <div class="box h22">昵称</div>
+        <div class="box h22">密码（6–20 位，含强度提示条）</div>
+        <div class="box h22">确认密码</div>
+        <div class="row" style="margin:0;"><div class="box h22 col">邮箱（选填）</div><div class="box h22 col">手机号（选填）</div></div>
+        <div class="btn" style="width:100%;height:26px;">注 册 并 登 录</div>
+        <div class="cap" style="text-align:center;">已有账号？去登录　｜　注册即同意《交易公约》</div>
+      </div>
+      <div class="box h230" style="width:36%;">注册好处三条：<br>发布更快／收藏同步／信用积累</div>
+    </div>
+  </div>
+
+  <!-- 07 个人中心 -->
+  <div class="frame">
+    <h2>07　个人中心 profile.html</h2>
+    <div class="note">左侧固定资料卡 + 右侧三选项卡（我的收藏／我发布的／账号设置）。未登录访问直接跳登录页并带 `from=profile.html`。</div>
+    <div class="bar"><span>LOGO · 校园拾光</span><span>首页／逛一逛／发布／我的　[雷洛 ▾]</span></div>
+    <div class="side" style="margin-top:8px;">
+      <div class="box" style="height:150px;flex-direction:column;gap:4px;">
+        <div style="font-size:16px;">雷</div><div>雷洛</div><div>@luoluo</div>
+        <div class="box h20" style="width:100%;">发布 5　收藏 3</div>
+        <div class="btn" style="width:100%;">退出登录</div>
+      </div>
+      <div>
+        <div class="row" style="margin:0;"><span class="tag">我的收藏</span><span class="tag">我发布的</span><span class="tag">账号设置</span></div>
+        <div class="split3" style="margin-top:6px;">
+          <div class="box h90">收藏卡（可取消收藏）</div><div class="box h90">收藏卡</div><div class="box h90">收藏卡</div>
+        </div>
+        <div class="box h90" style="margin-top:6px;">我发布的：行式列表（封面缩略／标题／价格／状态标签／浏览量／操作：标记已成交、编辑）</div>
+        <div class="box h70" style="margin-top:6px;">账号设置：昵称／邮箱／手机 + 保存按钮（PUT /api/user/profile）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 发布 -->
+  <div class="frame">
+    <h2>08　发布闲置 publish.html</h2>
+    <div class="note">左表单右实时预览卡：填一个字段预览就变一次，让用户提前看到自己的商品卡长什么样，减少反复修改。</div>
+    <div class="bar"><span>LOGO · 校园拾光</span><span>首页／逛一逛／发布／我的　[雷洛 ▾]</span></div>
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:8px;">
+      <div class="box" style="height:250px;flex-direction:column;align-items:stretch;gap:5px;">
+        <div class="box h22">标题（4–40 字）</div>
+        <div class="row" style="margin:0;"><div class="box h22 col">分类下拉</div><div class="box h22 col">成色下拉</div></div>
+        <div class="row" style="margin:0;"><div class="box h22 col">售价</div><div class="box h22 col">新品价（选填）</div></div>
+        <div class="box h22">校区（软件园／主校区／…）</div>
+        <div class="box h60" style="flex-direction:column;gap:3px;">封面图选择网格（14 张实拍图，单选高亮）</div>
+        <div class="box h50">描述（≥10 字，计数器 0/200）</div>
+        <div class="btn" style="width:100%;height:26px;">发 布</div>
+      </div>
+      <div class="box" style="height:250px;flex-direction:column;justify-content:flex-start;gap:4px;padding:8px;">
+        <div style="font-size:10px;color:#777;">实时预览</div>
+        <div class="box h100 solid" style="width:100%;">封面缩略</div>
+        <div style="font-size:11px;">标题预览文字</div>
+        <div style="font-size:14px;color:#b4562f;">¥ 价格</div>
+        <div class="tag">成色 · 校区</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 09 关于 -->
+  <div class="frame">
+    <h2>09　关于与帮助 about.html</h2>
+    <div class="note">承接页脚"关于我们""交易公约"，同时放 FAQ 手风琴，减少客服咨询量；顶部数字条复用 /api/site/overview 真实统计。</div>
+  <div class="bar"><span>LOGO · 校园拾光</span><span>首页／逛一逛／发布／我的　[登录]</span></div>
+    <div class="row" style="margin-top:6px;"><div class="box h40 col">页面标题「关于校园拾光」+ 一段平台定位说明</div></div>
+    <div class="split4">
+      <div class="box h40">在售 10 件</div><div class="box h40">已成交 3 件</div><div class="box h40">注册用户 4</div><div class="box h40">分类 6 个</div>
+    </div>
+    <div class="split3" style="margin-top:6px;">
+      <div class="box h70">公约一：真实描述，不隐瞒瑕疵</div>
+      <div class="box h70">公约二：当面验货，平台不留押金</div>
+      <div class="box h70">公约三：拒绝代写代考类交易</div>
+    </div>
+    <div class="box h24" style="margin-top:6px;">FAQ 手风琴（默认收起 4 条，点击展开）</div>
+    <div class="bar" style="margin-top:8px;"><span>页脚</span></div>
+  </div>
+
+  <!-- 10 后台登录 -->
+  <div class="frame">
+    <h2>10　后台登录 admin/login.html</h2>
+    <div class="note">与前台登录视觉区分（深色左栏），但接口复用 /api/user/login，登录后校验 role=admin，否则提示无权限并留在本页。</div>
+    <div class="bar"><span>校园拾光 · 后台管理</span><span>[返回前台]</span></div>
+    <div class="row" style="margin-top:8px;justify-content:center;">
+      <div class="box" style="width:62%;height:180px;flex-direction:column;gap:6px;padding:12px;align-items:stretch;">
+        <div style="text-align:center;font-size:11px;">管理员登录</div>
+        <div class="box h24">账号</div>
+        <div class="box h24">密码</div>
+        <div class="btn" style="width:100%;height:28px;">进入后台</div>
+        <div class="cap" style="text-align:center;">仅 role=admin 可进入；普通账号提示「无后台权限」</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11 仪表盘 -->
+  <div class="frame wide">
+    <h2>11　后台仪表盘 admin/index.html</h2>
+    <div class="note">左侧固定导航（深色），右侧内容区：顶部 4 张数字卡 → 三张图表（分类柱状／状态环形／近 7 天折线）→ 价格 Top 表。三张图数据全部来自一个统计接口。</div>
+    <div class="bar"><span>校园拾光 · 后台管理</span><span>运营小洛　[退出]</span></div>
+    <div class="side" style="margin-top:8px;">
+      <div class="side-nav">
+        <span>仪表盘（当前）</span><span>商品管理</span><span>分类管理</span><span>用户管理</span><span>返回前台</span>
+      </div>
+      <div>
+        <div class="split4" style="margin:0;">
+          <div class="box h40">商品总数 14</div><div class="box h40">用户 5</div><div class="box h40">分类 6</div><div class="box h40">收藏 4</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:6px;margin-top:6px;">
+          <div class="box h110" style="padding:0;"><div class="chart" style="height:100%;">分类柱状图（ECharts）</div></div>
+          <div class="box h110" style="padding:0;"><div class="chart" style="height:100%;">状态环形图</div></div>
+        </div>
+        <div class="box h90" style="margin-top:6px;padding:0;"><div class="chart" style="height:100%;">近 7 天新增折线图</div></div>
+        <div class="box h40" style="margin-top:6px;">价格 Top5：标题 + 价格（表格前 5 行）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12 商品管理 -->
+  <div class="frame wide">
+    <h2>12　商品管理 admin/goods.html</h2>
+    <div class="note">列表页统一模式：顶部工具栏（搜索框 + 分类筛选 + 新增按钮）→ 表格 → 分页；编辑用弹窗而不是新页面，减少跳转。</div>
+    <div class="bar"><span>校园拾光 · 后台管理</span><span>运营小洛　[退出]</span></div>
+    <div class="side" style="margin-top:8px;">
+      <div class="side-nav"><span>仪表盘</span><span>商品管理（当前）</span><span>分类管理</span><span>用户管理</span><span>返回前台</span></div>
+      <div>
+        <div class="row" style="margin:0;"><div class="box h24" style="flex:2;">搜索标题/描述</div><div class="box h24" style="flex:1;">分类筛选</div><div class="box h24" style="flex:1;">状态筛选</div><div class="btn" style="height:24px;width:56px;">+ 新增</div></div>
+        <div class="box h90" style="margin-top:6px;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;">
+          <div style="height:20px;border-bottom:1px dashed #c2bdb2;display:flex;font-size:9.5px;color:#888;">ID｜封面｜标题｜分类｜价格｜成色｜状态｜浏览｜时间｜操作</div>
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;font-size:10px;">表格 10 行 · 斑马纹 · 状态用色标签 · 操作列：编辑／删除</div>
+        </div>
+        <div class="row" style="justify-content:center;"><div class="btn">上一页</div><div class="tag">1</div><div class="tag">2</div><div class="btn">下一页</div></div>
+        <div class="box h56" style="margin-top:6px;">弹窗（遮罩 + 居中卡片）：表单 8 个字段 + 取消／保存　（截图 15 为其实例）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13 分类管理 -->
+  <div class="frame">
+    <h2>13　分类管理 admin/category.html</h2>
+    <div class="note">分类是商品的下游依赖，删除必须拦截；表格里直接显示"商品数"，让管理员一眼判断能不能删。</div>
+    <div class="bar"><span>校园拾光 · 后台管理</span><span>[退出]</span></div>
+    <div class="side" style="margin-top:6px;">
+      <div class="side-nav"><span>仪表盘</span><span>商品管理</span><span>分类管理（当前）</span><span>用户管理</span></div>
+      <div>
+        <div class="row" style="margin:0;"><div class="box h24" style="flex:2;">搜索名称/slug</div><div class="btn" style="height:24px;width:56px;">+ 新增</div></div>
+        <div class="box h90" style="margin-top:6px;">表格：ID｜图标｜名称｜slug｜排序｜商品数｜操作</div>
+        <div class="cap">删除时若商品数 &gt; 0 → 提示「该分类下还有商品，先移走再删除」</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14 用户管理 -->
+  <div class="frame">
+    <h2>14　用户管理 admin/user.html</h2>
+    <div class="note">用户表额外有"角色"和"状态"两列，可禁用账号、重置密码；删除自身账号与有在售商品的用户会被拒绝。</div>
+    <div class="bar"><span>校园拾光 · 后台管理</span><span>[退出]</span></div>
+    <div class="side" style="margin-top:6px;">
+      <div class="side-nav"><span>仪表盘</span><span>商品管理</span><span>分类管理</span><span>用户管理（当前）</span></div>
+      <div>
+        <div class="row" style="margin:0;"><div class="box h24" style="flex:2;">搜索用户名/昵称</div><div class="btn" style="height:24px;width:56px;">+ 新增</div></div>
+        <div class="box h90" style="margin-top:6px;">表格：ID｜头像｜用户名｜昵称｜邮箱｜手机｜角色｜状态｜商品数｜操作</div>
+        <div class="cap">状态为「禁用」时前台登录返回 403；重置密码在弹窗内填新密码，非空才更新</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

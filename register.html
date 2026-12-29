@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    校园拾光 · 二手闲置交易平台
+    文件：register.html  注册页
+    作者：雷洛（Lei Luo）  学号：24001010212
+    时间：2026-11-29
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 · 校园拾光</title>
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/leiluo.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><i class="ri-leaf-line"></i></span>
+        <span class="brand-text">校园拾光<small>CAMPUS REUSE</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">首页</a>
+        <a href="list.html">逛闲置</a>
+        <a href="publish.html">发布闲置</a>
+        <a href="about.html">关于我们</a>
+      </nav>
+      <div class="header-right">
+        <div class="user-area" id="luo-user-area"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <aside class="auth-side" style="background:linear-gradient(160deg,#3a3128 0%,#4a3d2f 55%,#2c4b41 100%)">
+      <h2 class="serif">把闲置交出去</h2>
+      <p>注册一个账号，就能发布自己的旧物、收藏想要的东西。校园内自提，交易更轻。</p>
+      <ul>
+        <li><i class="ri-inbox-archive-line"></i> 发布 3 分钟搞定，图片全部实拍</li>
+        <li><i class="ri-chat-smile-2-line"></i> 与同校买家直接沟通，不经过中间商</li>
+        <li><i class="ri-recycle-line"></i> 每成交一件，就少一份浪费</li>
+      </ul>
+    </aside>
+    <div class="auth-panel">
+      <div class="form-card">
+        <h1 class="serif">创建账号</h1>
+        <p class="sub">已有账号？<a href="login.html" style="color:var(--accent-dark)">去登录</a></p>
+        <form id="luo-register-form" novalidate>
+          <div class="field">
+            <label for="luo-reg-username">用户名</label>
+            <div class="input-wrap"><i class="ri-user-add-line"></i>
+              <input id="luo-reg-username" name="username" type="text" placeholder="4–16 位，字母开头，可含数字下划线">
+            </div>
+            <p class="err" data-err="username"></p>
+          </div>
+          <div class="field">
+            <label for="luo-reg-nickname">昵称</label>
+            <div class="input-wrap"><i class="ri-emotion-line"></i>
+              <input id="luo-reg-nickname" name="nickname" type="text" placeholder="同学们怎么称呼你">
+            </div>
+          </div>
+          <div class="field">
+            <label for="luo-reg-password">密码</label>
+            <div class="input-wrap"><i class="ri-lock-2-line"></i>
+              <input id="luo-reg-password" name="password" type="password" placeholder="6–20 位字符">
+            </div>
+            <p class="err" data-err="password"></p>
+          </div>
+          <div class="field">
+            <label for="luo-reg-email">邮箱（选填）</label>
+            <div class="input-wrap"><i class="ri-mail-line"></i>
+              <input id="luo-reg-email" name="email" type="text" placeholder="用于找回账号">
+            </div>
+            <p class="err" data-err="email"></p>
+          </div>
+          <div class="field">
+            <label for="luo-reg-phone">手机号（选填）</label>
+            <div class="input-wrap"><i class="ri-smartphone-line"></i>
+              <input id="luo-reg-phone" name="phone" type="text" placeholder="11 位手机号，方便买家联系">
+            </div>
+            <p class="err" data-err="phone"></p>
+          </div>
+          <div class="form-foot">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+              <input type="checkbox" id="luo-agree"> 我已阅读并同意《校园拾光交易公约》
+            </label>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="luo-reg-submit">注册并登录</button>
+          <p class="form-msg" id="luo-reg-msg"></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    校园拾光 · 二手闲置交易平台
+    文件：index.html  首页（一级页面）
+    作者：雷洛（Lei Luo）  学号：24001010212
+    时间：2026-11-29
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园拾光 · 让闲置在校园里继续发光</title>
+  <meta name="description" content="校园拾光是一个面向在校学生的二手闲置交易平台，数码、图书、家居、运动装备都能在这里找到下一任主人。">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/leiluo.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><i class="ri-leaf-line"></i></span>
+        <span class="brand-text">校园拾光<small>CAMPUS REUSE</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="is-active">首页</a>
+        <a href="list.html">逛闲置</a>
+        <a href="publish.html">发布闲置</a>
+        <a href="about.html">关于我们</a>
+      </nav>
+      <div class="header-right">
+        <form class="search-box" id="luo-search-form" role="search">
+          <i class="ri-search-line"></i>
+          <input type="search" name="kw" placeholder="搜键盘、教材、自行车…" aria-label="站内搜索">
+          <button type="submit" aria-label="搜索"><i class="ri-arrow-right-line"></i></button>
+        </form>
+        <div class="user-area" id="luo-user-area"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首屏 -->
+    <section class="hero">
+      <canvas id="luo-hero-canvas"></canvas>
+      <div class="wrap hero-inner">
+        <div>
+          <span class="hero-eyebrow"><i class="ri-map-pin-2-line"></i> 大连东软信息学院 · 校园内自提</span>
+          <h1 class="serif">闲置不该沉睡，<br><em>让它继续发光</em></h1>
+          <p class="lead">毕业清空、换季断舍离、教材换代——把用不上的好物交给同校同学，价格透明、当面验货、不花冤枉快递费。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="list.html"><i class="ri-compass-3-line"></i> 开始逛闲置</a>
+            <a class="btn btn-ghost" href="publish.html"><i class="ri-add-line"></i> 我也要卖</a>
+          </div>
+          <div class="hero-stats">
+            <div><b id="luo-stat-goods">—</b><span>在售闲置</span></div>
+            <div><b id="luo-stat-users">—</b><span>在校同学</span></div>
+            <div><b id="luo-stat-sold">—</b><span>已完成交易</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="frame"><img src="images/goods/g10-monitor.jpg" alt="27 寸窄边框显示器实拍"></div>
+          <div class="price-tag"><small>今日好价 · 九成新</small><b>¥690</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分类筛选 + 商品流 -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="serif">按分类找好物</h2>
+          <p>六个常用分类，点一下就能换一批</p>
+          <a class="more" href="list.html">查看全部 <i class="ri-arrow-right-line"></i></a>
+        </div>
+        <div class="cat-tabs" id="luo-cat-tabs"><!-- 分类标签由接口渲染 --></div>
+        <div class="goods-grid" id="luo-cat-grid"><!-- 商品卡片 --></div>
+      </div>
+    </section>
+
+    <!-- 推荐轮播 -->
+    <section class="section tight">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="serif">本周精选</h2>
+          <p>编辑挑出的三件高性价比好物</p>
+        </div>
+        <div class="carousel" id="luo-carousel">
+          <div class="carousel-track">
+            <div class="carousel-slide">
+              <img src="images/goods/g01-keyboard.jpg" alt="98 键机械键盘">
+              <div class="carousel-caption">
+                <div class="kicker">数码电子 · 九成新</div>
+                <h3>98 键机械键盘 · 三模连接</h3>
+                <p>原价 ¥499，现价 ¥320。键帽无打油，附拔键器与数据线，写代码的快乐从这里开始。</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/goods/g09-guitar.jpg" alt="41 寸民谣吉他">
+              <div class="carousel-caption">
+                <div class="kicker">乐器文玩 · 九成新</div>
+                <h3>41 寸民谣吉他 · 原木色</h3>
+                <p>原价 ¥1200，现价 ¥620。音准正常，附琴包与变调夹，适合想学琴又不想买新的同学。</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="images/goods/g03-bike.jpg" alt="16 寸折叠自行车">
+              <div class="carousel-caption">
+                <div class="kicker">运动户外 · 九成新</div>
+                <h3>16 寸折叠自行车 · 深绿</h3>
+                <p>原价 ¥899，现价 ¥480。链条刚上过油，可折进宿舍，附赠车锁，通勤神器。</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-nav prev" type="button" aria-label="上一张"><i class="ri-arrow-left-s-line"></i></button>
+          <button class="carousel-nav next" type="button" aria-label="下一张"><i class="ri-arrow-right-s-line"></i></button>
+          <div class="carousel-dots">
+            <button class="carousel-dot is-active" type="button" aria-label="第 1 张"></button>
+            <button class="carousel-dot" type="button" aria-label="第 2 张"></button>
+            <button class="carousel-dot" type="button" aria-label="第 3 张"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 热门 -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="serif">同学们都在看</h2>
+          <p>按浏览量排序的八件热门闲置</p>
+          <a class="more" href="list.html?sort=hot">更多热门 <i class="ri-arrow-right-line"></i></a>
+        </div>
+        <div class="goods-grid" id="luo-hot-grid"></div>
+      </div>
+    </section>
+
+    <!-- 平台说明 + AI -->
+    <section class="section tight">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="serif">在拾光交易，放心一点</h2>
+          <p>三条规则让校园二手更省心</p>
+        </div>
+        <div class="goods-grid cols-3">
+          <div class="goods-card reveal" style="padding:26px">
+            <span class="tag good" style="align-self:flex-start"><i class="ri-shield-check-line"></i> 同校面交</span>
+            <h3 style="margin:14px 0 8px;font-size:18px">校内自提，不寄快递</h3>
+            <p style="margin:0;color:var(--muted);font-size:13.5px">约在图书馆、门卫处等公共区域，当面开机、试穿、验成色，确认无误再付款。</p>
+          </div>
+          <div class="goods-card reveal" style="padding:26px">
+            <span class="tag"><i class="ri-price-tag-3-line"></i> 价格透明</span>
+            <h3 style="margin:14px 0 8px;font-size:18px">成色与新品价都写清楚</h3>
+            <p style="margin:0;color:var(--muted);font-size:13.5px">每条闲置都标注使用时长、瑕疵与配件，原价与折价并列，避免“看图猜价”。</p>
+          </div>
+          <div class="goods-card reveal" style="padding:26px">
+            <span class="tag"><i class="ri-sparkling-2-line"></i> AI 导购</span>
+            <h3 style="margin:14px 0 8px;font-size:18px">不会砍价？让 AI 帮你估</h3>
+            <p style="margin:0;color:var(--muted);font-size:13.5px">右下角「AI 导购」可按成色给出合理价格区间，也能按关键词帮你找货。点击右下角即可体验。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>校园拾光</h4>
+          <p>面向在校学生的二手闲置交易平台。让每一件闲置在校园里继续发光，也让同校同学少花一点冤枉钱。<br>课程项目 · 高级网页设计 I</p>
+        </div>
+        <div>
+          <h4>逛一逛</h4>
+          <a href="list.html">全部闲置</a>
+          <a href="search.html">搜索好物</a>
+          <a href="publish.html">发布闲置</a>
+        </div>
+        <div>
+          <h4>关于</h4>
+          <a href="about.html">平台介绍</a>
+          <a href="about.html#faq">常见问题</a>
+          <a href="profile.html">个人中心</a>
+        </div>
+        <div>
+          <h4>联系</h4>
+          <a href="mailto:leiluo@campus.com">leiluo@campus.com</a>
+          <a href="tel:13900002222">139-0000-2222</a>
+          <a href="admin/index.html">管理后台</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 校园拾光 · 雷洛 24001010212</span>
+        <span>大连东软信息学院 · 计算机与软件学院</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
+

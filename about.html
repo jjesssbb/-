@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    校园拾光 · 二手闲置交易平台
+    文件：about.html  关于 / 帮助页（自选页面）
+    作者：雷洛（Lei Luo）  学号：24001010212
+    时间：2026-11-29
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我们 · 校园拾光</title>
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/leiluo.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><i class="ri-leaf-line"></i></span>
+        <span class="brand-text">校园拾光<small>CAMPUS REUSE</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">首页</a>
+        <a href="list.html">逛闲置</a>
+        <a href="publish.html">发布闲置</a>
+        <a href="about.html" class="is-active">关于我们</a>
+      </nav>
+      <div class="header-right">
+        <form class="search-box" id="luo-search-form" role="search">
+          <i class="ri-search-line"></i>
+          <input type="search" name="kw" placeholder="搜键盘、教材、自行车…" aria-label="站内搜索">
+          <button type="submit" aria-label="搜索"><i class="ri-arrow-right-line"></i></button>
+        </form>
+        <div class="user-area" id="luo-user-area"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="wrap">
+        <div class="crumbs"><a href="index.html">首页</a> <i class="ri-arrow-right-s-line"></i> <span>关于我们</span></div>
+        <h1 class="serif">关于校园拾光</h1>
+        <p>一个由学生自己维护的校园闲置循环站：不赚差价、不做担保、只把同校的人连在一起。</p>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="serif">为什么做这件事</h2>
+          <p>每学期结束，宿舍里总有一半东西带不走</p>
+        </div>
+        <div class="detail-desc reveal" style="max-width:860px">
+          搬宿舍、毕业、换设备，每年都有大量还很好用的东西被丢掉：台灯、键盘、教材、球鞋、小家电。
+          挂到综合二手平台，快递费比东西本身还贵；发在群里，信息半小时就被刷走。
+          <br><br>
+          校园拾光把范围收在一所学校里：同校、同城、能当面验货。卖家写清成色和瑕疵，买家约在图书馆或门卫处看一眼再付款。
+          平台只负责把信息整理清楚——分类、搜索、成色标签、AI 估价——不参与收款，也不从中抽成。
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="serif">三条交易公约</h2>
+          <p>简单，但希望每个人都遵守</p>
+        </div>
+        <div class="goods-grid cols-3">
+          <div class="goods-card reveal" style="padding:26px">
+            <span class="tag good"><i class="ri-map-pin-2-line"></i> 第一条</span>
+            <h3 style="margin:14px 0 8px;font-size:18px">只在校园公共区域面交</h3>
+            <p style="margin:0;color:var(--muted);font-size:13.5px">图书馆一楼、门卫处、宿舍楼下大厅。不要去偏僻的地方，也不要单独进陌生人的房间。</p>
+          </div>
+          <div class="goods-card reveal" style="padding:26px">
+            <span class="tag good"><i class="ri-eye-line"></i> 第二条</span>
+            <h3 style="margin:14px 0 8px;font-size:18px">先验货，再付款</h3>
+            <p style="margin:0;color:var(--muted);font-size:13.5px">电子产品当场开机、看电池和屏幕；衣物鞋子试穿；书籍翻页看笔记。确认无误再转账。</p>
+          </div>
+          <div class="goods-card reveal" style="padding:26px">
+            <span class="tag good"><i class="ri-shield-cross-line"></i> 第三条</span>
+            <h3 style="margin:14px 0 8px;font-size:18px">不提前转账，不点陌生链接</h3>
+            <p style="margin:0;color:var(--muted);font-size:13.5px">凡是要求先付定金、扫码付款、加好友发链接的，一律拒绝，并把情况反馈给管理员。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight" id="faq">
+      <div class="wrap" style="max-width:900px">
+        <div class="section-head reveal">
+          <h2 class="serif">常见问题</h2>
+          <p>点开问题查看回答</p>
+        </div>
+        <div id="luo-faq">
+          <div class="faq-item is-open">
+            <button class="faq-q" type="button">发布闲置需要收费吗？<i class="ri-add-line"></i></button>
+            <div class="faq-a"><p>不收费。平台不抽成、不代收货款，发布、收藏、联系卖家都是免费的。这也是它和商业二手平台最大的区别。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">怎么判断一个价格是否合理？<i class="ri-add-line"></i></button>
+            <div class="faq-a"><p>先看新品价，再按成色打折：九成新约 6–7 折，八成新约 5 折，七成新约 4 折；原包装、配件齐全可以再高一点，明显划痕或电池衰减要往下压。也可以点右下角「AI 导购」直接问。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">登录状态会保持多久？<i class="ri-add-line"></i></button>
+            <div class="faq-a"><p>登录成功后服务端返回签名 token，前端存在 localStorage 并随请求头发送，有效期 24 小时。刷新页面不会掉线，过期后会自动跳回登录页。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">我的密码是怎么存的？<i class="ri-add-line"></i></button>
+            <div class="faq-a"><p>数据库里不保存明文密码：注册时用随机盐 + PBKDF2（SHA-256、12 万次迭代）生成摘要，登录时用同样方式校验。即使数据库被拿走，也无法直接还原密码。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">商品被卖出后还能看到吗？<i class="ri-add-line"></i></button>
+            <div class="faq-a"><p>成交后商品会从前台列表隐藏，但详情页仍保留记录，方便回溯。卖家可以在「个人中心 → 我发布的」里重新上架。</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">图片为什么只能用素材库里的？<i class="ri-add-line"></i></button>
+            <div class="faq-a"><p>课程项目要求所有图片必须本地存放、不使用带文字的截图。发布页提供的是本机素材库，实际线上版本会换成用户上传的实拍图。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="wrap">
+        <div class="profile-head" style="background:linear-gradient(140deg,#3a3128,#2c4b41)">
+          <span class="avatar">雷</span>
+          <div>
+            <h1 class="serif" style="font-size:22px">项目作者：雷洛</h1>
+            <p>大连东软信息学院 · 计算机与软件学院 · 计算机科学与技术 24002 班 · 学号 24001010212</p>
+          </div>
+          <div class="profile-stats">
+            <div><b id="luo-about-goods">—</b><span>在售</span></div>
+            <div><b id="luo-about-users">—</b><span>用户</span></div>
+            <div><b id="luo-about-cats">—</b><span>分类</span></div>
+          </div>
+        </div>
+        <div class="detail-desc" style="max-width:900px;margin-top:24px">
+          本站为《高级网页设计 I》三级项目成果：PC 端、前后端分离，前台 9 个页面 + 后台 4 个管理页面，
+          后端使用 Node.js 原生 http 模块与 SQLite 数据库，接口 20 余个，图表由 ECharts 本地文件渲染。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>校园拾光</h4>
+          <p>面向在校学生的二手闲置交易平台。让每一件闲置在校园里继续发光，也让同校同学少花一点冤枉钱。<br>课程项目 · 高级网页设计 I</p>
+        </div>
+        <div>
+          <h4>逛一逛</h4>
+          <a href="list.html">全部闲置</a>
+          <a href="search.html">搜索好物</a>
+          <a href="publish.html">发布闲置</a>
+        </div>
+        <div>
+          <h4>关于</h4>
+          <a href="about.html">平台介绍</a>
+          <a href="about.html#faq">常见问题</a>
+          <a href="profile.html">个人中心</a>
+        </div>
+        <div>
+          <h4>联系</h4>
+          <a href="mailto:leiluo@campus.com">leiluo@campus.com</a>
+          <a href="tel:13900002222">139-0000-2222</a>
+          <a href="admin/index.html">管理后台</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 校园拾光 · 雷洛 24001010212</span>
+        <span>大连东软信息学院 · 计算机与软件学院</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>
+

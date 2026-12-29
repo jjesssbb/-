@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    校园拾光 · 后台管理
+    文件：admin/goods.html  商品管理（增删改查 + 搜索 + 分页）
+    作者：雷洛（Lei Luo）  学号：24001010212
+    时间：2026-11-29
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品管理 · 校园拾光后台</title>
+  <link rel="stylesheet" href="../css/icons.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body data-admin-page="goods">
+  <div class="adm-layout">
+    <aside class="adm-side">
+      <div class="adm-brand">
+        <span class="mark"><i class="ri-leaf-line"></i></span>
+        <div><b>校园拾光</b><small>ADMIN CONSOLE</small></div>
+      </div>
+      <nav class="adm-nav">
+        <a href="index.html"><i class="ri-dashboard-3-line"></i> 仪表盘</a>
+        <a href="goods.html" class="is-active"><i class="ri-shopping-bag-3-line"></i> 商品管理</a>
+        <a href="category.html"><i class="ri-apps-2-line"></i> 分类管理</a>
+        <a href="user.html"><i class="ri-team-line"></i> 用户管理</a>
+      </nav>
+      <div class="foot">高级网页设计 I · 三级项目<br>雷洛 24001010212</div>
+    </aside>
+
+    <div class="adm-main">
+      <header class="adm-top">
+        <div><h1>商品管理</h1><span class="sub">覆盖前台列表与详情的主要内容</span></div>
+        <div class="right">
+          <span id="luo-adm-user">—</span>
+          <a class="btn btn-ghost btn-xs" href="../index.html"><i class="ri-home-4-line"></i> 前台</a>
+          <button class="btn btn-ghost btn-xs" type="button" id="luo-adm-logout"><i class="ri-logout-box-r-line"></i> 退出</button>
+        </div>
+      </header>
+
+      <section class="adm-body">
+        <div class="toolbar">
+          <input class="inp w220" type="search" id="luo-kw" placeholder="搜索标题或描述">
+          <select class="sel" id="luo-cid"><option value="0">全部分类</option></select>
+          <select class="sel" id="luo-status">
+            <option value="">全部状态</option>
+            <option value="on_sale">在售</option>
+            <option value="reserved">已预订</option>
+            <option value="sold">已成交</option>
+          </select>
+          <button class="btn btn-pine btn-xs" type="button" id="luo-search-btn"><i class="ri-search-line"></i> 查询</button>
+          <div class="grow"></div>
+          <button class="btn btn-primary" type="button" id="luo-add-btn"><i class="ri-add-line"></i> 新增商品</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:64px">图片</th>
+                <th>标题</th>
+                <th style="width:96px">分类</th>
+                <th style="width:88px">价格</th>
+                <th style="width:86px">成色</th>
+                <th style="width:84px">状态</th>
+                <th style="width:70px">浏览</th>
+                <th style="width:120px">发布时间</th>
+                <th style="width:132px">操作</th>
+              </tr>
+            </thead>
+            <tbody id="luo-tbody"><tr><td colspan="9" class="empty-row">加载中…</td></tr></tbody>
+          </table>
+          <div class="pager" id="luo-pager"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 新增 / 编辑弹窗 -->
+  <div class="modal-mask" id="luo-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="luo-modal-title">新增商品</h3>
+        <button type="button" id="luo-modal-close"><i class="ri-close-line"></i></button>
+      </div>
+      <form id="luo-form">
+        <div class="modal-body">
+          <div class="field full">
+            <label for="f-title">标题</label>
+            <input id="f-title" name="title" type="text" maxlength="40" placeholder="4–40 个字">
+          </div>
+          <div class="field">
+            <label for="f-cid">分类</label>
+            <select id="f-cid" name="categoryId"></select>
+          </div>
+          <div class="field">
+            <label for="f-status">状态</label>
+            <select id="f-status" name="status">
+              <option value="on_sale">在售</option>
+              <option value="reserved">已预订</option>
+              <option value="sold">已成交</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-price">售价（元）</label>
+            <input id="f-price" name="price" type="text">
+          </div>
+          <div class="field">
+            <label for="f-origin">新品价（元）</label>
+            <input id="f-origin" name="originPrice" type="text">
+          </div>
+          <div class="field">
+            <label for="f-cond">成色</label>
+            <select id="f-cond" name="conditionLevel">
+              <option>全新</option><option selected>九成新</option><option>八成新</option><option>七成新</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-campus">校区</label>
+            <select id="f-campus" name="campus"><option>软件园校区</option><option>博川校区</option></select>
+          </div>
+          <div class="field full">
+            <label for="f-cover">图片路径（本地素材）</label>
+            <input id="f-cover" name="cover" type="text" placeholder="images/goods/g01-keyboard.jpg">
+          </div>
+          <div class="field full">
+            <label for="f-desc">描述</label>
+            <textarea id="f-desc" name="description" rows="4" placeholder="成色、瑕疵、配件、交付方式"></textarea>
+          </div>
+          <p class="form-msg" id="luo-form-msg"></p>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" type="button" id="luo-modal-cancel">取消</button>
+          <button class="btn btn-primary" type="submit" id="luo-form-submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/admin.js"></script>
+</body>
+</html>
+
